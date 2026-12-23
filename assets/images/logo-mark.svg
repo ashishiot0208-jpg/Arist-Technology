@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" fill="none" role="img" aria-label="Water logo mark">
+  <defs>
+    <linearGradient id="water-base" x1="12" y1="6" x2="34" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="48%" stop-color="#0a58ca" />
+      <stop offset="100%" stop-color="#073b7a" />
+    </linearGradient>
+    <linearGradient id="water-mid" x1="8" y1="24" x2="36" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#14b8a6" />
+    </linearGradient>
+    <linearGradient id="water-sheen" x1="14" y1="10" x2="21" y2="23" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <clipPath id="drop-clip">
+      <path d="M22 3.5C22 3.5 9 18.2 9 27.2C9 34.5 14.8 40.5 22 40.5C29.2 40.5 35 34.5 35 27.2C35 18.2 22 3.5 22 3.5Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Main water droplet silhouette -->
+  <path
+    d="M22 3.5C22 3.5 9 18.2 9 27.2C9 34.5 14.8 40.5 22 40.5C29.2 40.5 35 34.5 35 27.2C35 18.2 22 3.5 22 3.5Z"
+    fill="url(#water-base)"
+  />
+
+  <!-- Flowing water waves clipped inside droplet -->
+  <g clip-path="url(#drop-clip)">
+    <path
+      d="M5 26.5C10.5 22.8 15.5 23.2 21.5 26.8C27.5 30.4 33 30 39 25.5L39 43L5 43Z"
+      fill="url(#water-mid)"
+    />
+    <path
+      d="M5 31.2C11.2 27.5 16.4 28 22.4 31.4C28.4 34.8 33.4 34.2 39 30.2L39 43L5 43Z"
+      fill="#7dd3fc"
+      fill-opacity="0.55"
+    />
+    <path
+      d="M7 26.5C12 23.5 16.8 23.9 22 26.9C27.2 29.9 32.2 29.6 37 26.1"
+      stroke="#ffffff"
+      stroke-width="1.6"
+      stroke-linecap="round"
+      stroke-opacity="0.9"
+    />
+  </g>
+
+  <!-- Glossy droplet highlight -->
+  <path
+    d="M17.2 14.5C14.6 18.3 13 22.4 13.3 25.8"
+    stroke="url(#water-sheen)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+  />
+</svg>
