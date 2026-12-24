@@ -472,7 +472,6 @@
 
               <!-- Node 1: Motorized Valve & Position Sensors -->
               <rect x="14" y="34" width="188" height="114" rx="8" fill="#f4f8fc" stroke="#cbd5e1" stroke-width="1.5" />
-              <rect x="14" y="34" width="188" height="5" rx="2" fill="#0ea5e9" />
               <text x="108" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#0ea5e9" font-family="Inter, sans-serif">FIELD LAYER</text>
               <text x="108" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#071b33" font-family="Plus Jakarta Sans, sans-serif">Motorized Valve &amp;</text>
               <text x="108" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#071b33" font-family="Plus Jakarta Sans, sans-serif">Position Sensors</text>
@@ -480,7 +479,6 @@
 
               <!-- Node 2: VMS Controller -->
               <rect x="234" y="30" width="188" height="122" rx="8" fill="#eaf2fa" stroke="#0a58ca" stroke-width="2" />
-              <rect x="234" y="30" width="188" height="6" rx="2" fill="#071b33" />
               <text x="328" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#071b33" font-family="Inter, sans-serif">CONTROL UNIT</text>
               <text x="328" y="82" text-anchor="middle" font-size="13.5" font-weight="800" fill="#071b33" font-family="Plus Jakarta Sans, sans-serif">VMS Controller</text>
               <text x="328" y="102" text-anchor="middle" font-size="10.5" fill="#1e293b" font-family="Inter, sans-serif">RTU / Logic &amp; Diagnostics</text>
@@ -488,7 +486,6 @@
 
               <!-- Node 3: Communication Network -->
               <rect x="454" y="34" width="188" height="114" rx="8" fill="#f4f8fc" stroke="#cbd5e1" stroke-width="1.5" />
-              <rect x="454" y="34" width="188" height="5" rx="2" fill="#0a58ca" />
               <text x="548" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#0a58ca" font-family="Inter, sans-serif">NETWORK</text>
               <text x="548" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#071b33" font-family="Plus Jakarta Sans, sans-serif">Communication</text>
               <text x="548" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#071b33" font-family="Plus Jakarta Sans, sans-serif">Network</text>
@@ -503,7 +500,6 @@
 
               <!-- Node 5: Web / Mobile Monitoring -->
               <rect x="894" y="34" width="212" height="114" rx="8" fill="#f4f8fc" stroke="#cbd5e1" stroke-width="1.5" />
-              <rect x="894" y="34" width="212" height="5" rx="2" fill="#14b8a6" />
               <text x="1000" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" font-family="Inter, sans-serif">OPERATOR INTERFACE</text>
               <text x="1000" y="82" text-anchor="middle" font-size="12.5" font-weight="700" fill="#071b33" font-family="Plus Jakarta Sans, sans-serif">Web / Mobile</text>
               <text x="1000" y="99" text-anchor="middle" font-size="12.5" font-weight="700" fill="#071b33" font-family="Plus Jakarta Sans, sans-serif">Monitoring</text>
@@ -636,11 +632,11 @@
         <div class="container">
           <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
             <div>
-              <span class="section-eyebrow">Interactive Preview</span>
+              <span class="section-eyebrow">Control Console</span>
               <h2 class="section-title mb-2">VMS Dashboard Preview</h2>
               <p class="section-lead mb-0">
-                Color-coded operational, warning, fault, and offline visibility across connected
-                valves, GIS locations, and operation history.
+                Reference visuals of the VMS overview screen, GIS valve map &amp; alarm panel, and
+                valve operation analytics &amp; history.
               </p>
             </div>
             <span class="ams-preview-label flex-shrink-0">
@@ -648,183 +644,117 @@
             </span>
           </div>
 
-          <div class="ams-dash-shell">
-            <div class="ams-dash-topbar">
-              <div class="ams-dash-title">
-                <span class="ams-status-dot"></span>
-                <span>VMS Valve Operations Console</span>
+          <div class="ams-console-stage mb-3">
+            <button
+              type="button"
+              class="ams-console-main-btn"
+              id="vmsConsoleZoomBtn"
+              aria-label="View larger VMS console image"
+            >
+              <img
+                id="vmsConsoleMainImg"
+                src="assets/images/vms-console-overview.webp"
+                alt="VMS overview dashboard showing total, open, closed, partial, faulty, and offline valve counts with connected valves table"
+                class="ams-console-main-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <div class="ams-console-caption">
+              <div>
+                <div class="fw-bold text-dark" id="vmsConsoleMainTitle">VMS Overview Console</div>
+                <div class="small text-muted" id="vmsConsoleMainDesc">
+                  Summary counts for open, closed, partial, faulty, and offline valves alongside live position percentage, mode, cycles, and status.
+                </div>
               </div>
-              <div class="d-flex flex-wrap gap-1" id="vmsZoneFilters" role="tablist" aria-label="Filter valves by status">
-                <button type="button" class="ams-dash-filter active" data-vfilter="all" role="tab" aria-selected="true">All Valves</button>
-                <button type="button" class="ams-dash-filter" data-vfilter="ok" role="tab" aria-selected="false">Open / Closed</button>
-                <button type="button" class="ams-dash-filter" data-vfilter="due" role="tab" aria-selected="false">Partial / Warning</button>
-                <button type="button" class="ams-dash-filter" data-vfilter="fault" role="tab" aria-selected="false">Faulty</button>
-                <button type="button" class="ams-dash-filter" data-vfilter="offline" role="tab" aria-selected="false">Offline</button>
-              </div>
+              <button
+                type="button"
+                class="btn btn-sm btn-aqua-outline flex-shrink-0"
+                id="vmsConsoleExpandBtn"
+              >
+                <i class="bi bi-arrows-fullscreen me-1"></i>View Larger
+              </button>
             </div>
+          </div>
 
-            <div class="ams-dash-body">
-              <!-- KPI Strip -->
-              <div class="row g-2 g-md-3 mb-3">
-                <div class="col-4 col-lg-2">
-                  <div class="ams-kpi-card">
-                    <div class="ams-kpi-label">Total</div>
-                    <div class="ams-kpi-value">48</div>
-                  </div>
+          <div class="row g-3" id="vmsConsoleThumbs" role="tablist" aria-label="Select VMS console visual">
+            <div class="col-md-4">
+              <button
+                type="button"
+                class="ams-console-thumb active"
+                role="tab"
+                aria-selected="true"
+                data-src="assets/images/vms-console-overview.webp"
+                data-alt="VMS overview dashboard showing total, open, closed, partial, faulty, and offline valve counts with connected valves table"
+                data-title="VMS Overview Console"
+                data-desc="Summary counts for open, closed, partial, faulty, and offline valves alongside live position percentage, mode, cycles, and status."
+              >
+                <img src="assets/images/vms-console-overview.webp" alt="VMS overview console thumbnail" loading="lazy" decoding="async" />
+                <div class="ams-console-thumb-body">
+                  <div class="fw-bold small text-dark">01. VMS Overview</div>
+                  <div class="small text-muted">Valve counts, positions, modes &amp; cycles</div>
                 </div>
-                <div class="col-4 col-lg-2">
-                  <div class="ams-kpi-card is-ok">
-                    <div class="ams-kpi-label">Open</div>
-                    <div class="ams-kpi-value">26</div>
-                  </div>
-                </div>
-                <div class="col-4 col-lg-2">
-                  <div class="ams-kpi-card">
-                    <div class="ams-kpi-label">Closed</div>
-                    <div class="ams-kpi-value">14</div>
-                  </div>
-                </div>
-                <div class="col-4 col-lg-2">
-                  <div class="ams-kpi-card is-partial">
-                    <div class="ams-kpi-label">Partial</div>
-                    <div class="ams-kpi-value">4</div>
-                  </div>
-                </div>
-                <div class="col-4 col-lg-2">
-                  <div class="ams-kpi-card is-fault">
-                    <div class="ams-kpi-label">Faulty</div>
-                    <div class="ams-kpi-value">2</div>
-                  </div>
-                </div>
-                <div class="col-4 col-lg-2">
-                  <div class="ams-kpi-card is-offline">
-                    <div class="ams-kpi-label">Offline</div>
-                    <div class="ams-kpi-value">2</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Valve Table + Historical Operation Trend -->
-              <div class="row g-3 mb-3">
-                <div class="col-lg-8">
-                  <div class="ams-panel">
-                    <div class="ams-panel-head">
-                      <h3 class="ams-panel-title"><i class="bi bi-sliders text-primary me-2"></i>Connected Valve Status</h3>
-                      <span class="small text-muted" id="vmsCountLabel">Showing 6 sample valves</span>
-                    </div>
-                    <div class="table-responsive">
-                      <table class="ams-health-table">
-                        <thead>
-                          <tr>
-                            <th>Valve ID</th>
-                            <th>Position %</th>
-                            <th>Actuator</th>
-                            <th>Mode</th>
-                            <th>Cycles</th>
-                            <th>State</th>
-                          </tr>
-                        </thead>
-                        <tbody id="vmsValveBody"></tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-lg-4">
-                  <div class="ams-panel d-flex flex-column">
-                    <div class="ams-panel-head">
-                      <h3 class="ams-panel-title"><i class="bi bi-graph-up text-primary me-2"></i>Operation Trends</h3>
-                      <span class="small text-muted">Sample 7-Day Cycles</span>
-                    </div>
-                    <svg class="vms-trend-svg flex-grow-1" viewBox="0 0 320 170" role="img" aria-label="Illustrative 7-day valve operation cycle trend chart">
-                      <defs>
-                        <linearGradient id="vmsTrendFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stop-color="#0a58ca" stop-opacity="0.22" />
-                          <stop offset="100%" stop-color="#0a58ca" stop-opacity="0.02" />
-                        </linearGradient>
-                      </defs>
-                      <line x1="28" y1="25" x2="306" y2="25" stroke="#e2e8f0" stroke-width="1" />
-                      <line x1="28" y1="65" x2="306" y2="65" stroke="#e2e8f0" stroke-width="1" />
-                      <line x1="28" y1="105" x2="306" y2="105" stroke="#e2e8f0" stroke-width="1" />
-                      <line x1="28" y1="142" x2="306" y2="142" stroke="#cbd5e1" stroke-width="1" />
-                      <path d="M38 98 L82 78 L126 88 L170 52 L214 68 L258 44 L298 62 L298 142 L38 142 Z" fill="url(#vmsTrendFill)" />
-                      <polyline points="38,98 82,78 126,88 170,52 214,68 258,44 298,62" fill="none" stroke="#0a58ca" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-                      <circle cx="38" cy="98" r="3.5" fill="#0a58ca" />
-                      <circle cx="82" cy="78" r="3.5" fill="#0a58ca" />
-                      <circle cx="126" cy="88" r="3.5" fill="#0a58ca" />
-                      <circle cx="170" cy="52" r="3.5" fill="#0a58ca" />
-                      <circle cx="214" cy="68" r="3.5" fill="#0a58ca" />
-                      <circle cx="258" cy="44" r="3.5" fill="#0a58ca" />
-                      <circle cx="298" cy="62" r="3.5" fill="#0a58ca" />
-                      <g font-size="9.5" fill="#64748b" font-family="Inter, sans-serif" text-anchor="middle">
-                        <text x="38" y="158">Mon</text>
-                        <text x="82" y="158">Tue</text>
-                        <text x="126" y="158">Wed</text>
-                        <text x="170" y="158">Thu</text>
-                        <text x="214" y="158">Fri</text>
-                        <text x="258" y="158">Sat</text>
-                        <text x="298" y="158">Sun</text>
-                      </g>
-                    </svg>
-                    <div class="d-flex justify-content-between pt-2 mt-2 border-top small text-muted">
-                      <span>Illustrative count</span>
-                      <span>Total: 142 cycles</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Active Alarms + GIS Valve Locations -->
-              <div class="row g-3">
-                <div class="col-lg-5">
-                  <div class="ams-panel">
-                    <div class="ams-panel-head">
-                      <h3 class="ams-panel-title"><i class="bi bi-bell text-primary me-2"></i>Active Valve Alarms</h3>
-                      <span class="small text-muted">Click to acknowledge</span>
-                    </div>
-                    <div id="vmsAlarmFeed"></div>
-                  </div>
-                </div>
-
-                <div class="col-lg-7">
-                  <div class="ams-panel">
-                    <div class="ams-panel-head">
-                      <h3 class="ams-panel-title"><i class="bi bi-geo-alt text-primary me-2"></i>GIS Valve Locations</h3>
-                      <div class="d-flex flex-wrap gap-2 small text-muted">
-                        <span><span style="width:8px;height:8px;border-radius:50%;background:#0d9488;display:inline-block;"></span> OK</span>
-                        <span><span style="width:8px;height:8px;border-radius:50%;background:#d97706;display:inline-block;"></span> Partial</span>
-                        <span><span style="width:8px;height:8px;border-radius:50%;background:#dc2626;display:inline-block;"></span> Fault</span>
-                        <span><span style="width:8px;height:8px;border-radius:50%;background:#64748b;display:inline-block;"></span> Offline</span>
-                      </div>
-                    </div>
-                    <div class="ams-gis-wrap">
-                      <svg class="ams-gis-svg" viewBox="0 0 600 240" role="img" aria-label="Illustrative GIS valve map showing sample chamber markers">
-                        <defs>
-                          <pattern id="vmsGisGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d4e0ec" stroke-width="1" />
-                          </pattern>
-                        </defs>
-                        <rect width="600" height="240" fill="url(#vmsGisGrid)" />
-                        <path d="M0 190 Q160 155 310 182 T600 138 L600 240 L0 240 Z" fill="#d7e7f5" opacity="0.65" />
-                        <path d="M75 68 L210 105 L350 68 L505 112" fill="none" stroke="#0a58ca" stroke-width="2.5" opacity="0.65" />
-                        <path d="M210 105 L265 170 L435 162" fill="none" stroke="#0ea5e9" stroke-width="2.2" opacity="0.7" />
-                        <text x="16" y="24" font-size="10" fill="#64748b" font-family="Inter, sans-serif" font-weight="600">DMA NETWORK — SCHEMATIC VALVE MAP</text>
-                        <g id="vmsGisMarkers"></g>
-                      </svg>
-                      <div class="ams-gis-detail d-flex flex-wrap align-items-center justify-content-between gap-2" id="vmsGisDetail"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </button>
             </div>
+            <div class="col-md-4">
+              <button
+                type="button"
+                class="ams-console-thumb"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/images/vms-console-gis.webp"
+                data-alt="VMS GIS pipeline map displaying valve status markers and active valve alarms panel"
+                data-title="GIS Valve Map &amp; Alarms"
+                data-desc="Regional pipeline map with color-coded valve status markers paired with active torque overload, travel time, and offline alerts."
+              >
+                <img src="assets/images/vms-console-gis.webp" alt="VMS GIS valve map thumbnail" loading="lazy" decoding="async" />
+                <div class="ams-console-thumb-body">
+                  <div class="fw-bold small text-dark">02. GIS Map &amp; Alarms</div>
+                  <div class="small text-muted">Locations, fault alerts &amp; link status</div>
+                </div>
+              </button>
+            </div>
+            <div class="col-md-4">
+              <button
+                type="button"
+                class="ams-console-thumb"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/images/vms-console-trends.webp"
+                data-alt="VMS valve analytics dashboard showing operation cycles chart, valve travel time bar chart, and operation history log"
+                data-title="Valve Analytics &amp; History"
+                data-desc="Operation cycle trends, travel-time comparisons across actuators, and timestamped open/close event logs with status badges."
+              >
+                <img src="assets/images/vms-console-trends.webp" alt="VMS analytics and history thumbnail" loading="lazy" decoding="async" />
+                <div class="ams-console-thumb-body">
+                  <div class="fw-bold small text-dark">03. Analytics &amp; History</div>
+                  <div class="small text-muted">Operation cycles, travel time &amp; logs</div>
+                </div>
+              </button>
+            </div>
+          </div>
 
-            <div class="ams-dash-disclaimer d-flex flex-wrap justify-content-between gap-2">
-              <span><i class="bi bi-shield-check me-1 text-primary"></i>Illustrative Product Preview — All counts, states, trends, and valve locations shown above are sample demonstration data.</span>
-              <span>Arist Water Technology — VMS</span>
+          <p class="small text-muted mt-3 mb-0">
+            <i class="bi bi-shield-check me-1 text-primary"></i>Illustrative product preview images for reference. Final monitoring screens are configured to each project's valve list and SCADA tags.
+          </p>
+        </div>
+      </section>
+
+      <!-- VMS Console Lightbox Modal -->
+      <div class="modal fade" id="vmsConsoleModal" tabindex="-1" aria-labelledby="vmsConsoleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+          <div class="modal-content rounded-1 border">
+            <div class="modal-header py-2 px-3">
+              <h3 class="modal-title h6 fw-bold mb-0" id="vmsConsoleModalLabel">VMS Overview Console</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0 bg-light">
+              <img id="vmsConsoleModalImg" src="assets/images/vms-console-overview.webp" alt="" class="w-100 d-block" />
             </div>
           </div>
         </div>
-      </section>
+      </div>
+
 
       <!-- 7. Supported Valve Types -->
       <section id="valve-types" class="section-pad bg-surface border-top border-bottom">
@@ -1250,24 +1180,7 @@
           { num: 9, name: "Local Manual Control Interface", note: "Handwheel & local selector for safe manual override on site", x: 82, y: 37 }
         ];
 
-        const VALVES = [
-          { id: "VLV-01", loc: "WTP Header #1", pos: 100, actuator: "Healthy", mode: "Remote", cycles: 842, state: "ok", label: "Open", x: 75, y: 68 },
-          { id: "VLV-04", loc: "DMA-2 Inlet", pos: 62, actuator: "Warning", mode: "Remote", cycles: 1210, state: "due", label: "Partial (62%)", x: 210, y: 105 },
-          { id: "VLV-09", loc: "Sector C ESR", pos: 0, actuator: "Healthy", mode: "Remote", cycles: 530, state: "ok", label: "Closed", x: 350, y: 68 },
-          { id: "VLV-14", loc: "East Trunk Line", pos: 45, actuator: "Torque Fault", mode: "Local", cycles: 1684, state: "fault", label: "Fault", x: 505, y: 112 },
-          { id: "VLV-18", loc: "Branch B Chamber", pos: 0, actuator: "Healthy", mode: "Remote", cycles: 398, state: "ok", label: "Closed", x: 265, y: 170 },
-          { id: "VLV-22", loc: "South Bypass", pos: 100, actuator: "No Signal", mode: "Remote", cycles: 760, state: "offline", label: "Offline", x: 435, y: 162 }
-        ];
-
-        const ALARMS = [
-          { id: "va1", severity: "critical", title: "VLV-14 • Torque Overload", text: "Actuator fault detected during closing stroke (East Trunk Line).", ack: false },
-          { id: "va2", severity: "warning", title: "VLV-04 • Travel Time High", text: "Stroke duration exceeded baseline threshold (DMA-2 Inlet).", ack: false },
-          { id: "va3", severity: "offline", title: "VLV-22 • Link Offline", text: "Communication lost with chamber RTU (South Bypass).", ack: false }
-        ];
-
         let activeComp = 1;
-        let activeFilter = "all";
-        let selectedValve = VALVES[0].id;
 
         function escapeHtml(str) {
           return String(str)
@@ -1275,13 +1188,6 @@
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;");
-        }
-
-        function markerColor(state) {
-          if (state === "fault") return "#dc2626";
-          if (state === "due") return "#d97706";
-          if (state === "offline") return "#64748b";
-          return "#0d9488";
         }
 
         function renderHardware() {
@@ -1315,156 +1221,52 @@
           ).join("");
         }
 
-        function renderValves() {
-          const filtered =
-            activeFilter === "all" ? VALVES : VALVES.filter((v) => v.state === activeFilter);
-          document.getElementById("vmsCountLabel").textContent =
-            "Showing " + filtered.length + " sample valve" + (filtered.length === 1 ? "" : "s");
-
-          document.getElementById("vmsValveBody").innerHTML = filtered
-            .map(
-              (v) => `
-                <tr>
-                  <td>
-                    <div class="fw-semibold text-dark">${escapeHtml(v.id)}</div>
-                    <div class="small text-muted">${escapeHtml(v.loc)}</div>
-                  </td>
-                  <td style="min-width:96px;">
-                    <div class="d-flex align-items-center gap-2">
-                      <div class="ams-health-bar">
-                        <div class="ams-health-bar-fill is-${escapeHtml(v.state === "offline" ? "due" : v.state)}" style="width:${v.pos}%"></div>
-                      </div>
-                      <span class="small text-muted">${v.pos}%</span>
-                    </div>
-                  </td>
-                  <td class="small text-muted">${escapeHtml(v.actuator)}</td>
-                  <td><span class="vms-mode-pill ${v.mode === "Remote" ? "is-remote" : ""}">${escapeHtml(v.mode)}</span></td>
-                  <td class="small text-muted" style="font-variant-numeric: tabular-nums;">${v.cycles.toLocaleString()}</td>
-                  <td><span class="ams-badge is-${escapeHtml(v.state)}">${escapeHtml(v.label)}</span></td>
-                </tr>
-              `
-            )
-            .join("");
-        }
-
-        function renderAlarms() {
-          document.getElementById("vmsAlarmFeed").innerHTML = ALARMS.map(
-            (a) => `
-              <div class="ams-alarm-item is-${a.severity === "critical" ? "critical" : "warning"} ${a.ack ? "is-ack" : ""}">
-                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                  <span class="fw-bold small text-dark">${escapeHtml(a.title)}</span>
-                  <span class="ams-badge is-${a.severity === "critical" ? "fault" : a.severity === "offline" ? "offline" : "due"}">${a.severity === "critical" ? "Fault" : a.severity === "offline" ? "Offline" : "Warning"}</span>
-                </div>
-                <p class="small text-muted mb-2">${escapeHtml(a.text)}</p>
-                <button type="button" class="btn btn-sm ${a.ack ? "btn-outline-secondary" : "btn-outline-primary"} py-0 px-2" style="font-size:0.74rem;" data-vack="${escapeHtml(a.id)}">
-                  ${a.ack ? "Acknowledged" : "Acknowledge"}
-                </button>
-              </div>
-            `
-          ).join("");
-        }
-
-        function renderMap() {
-          const svgNS = "http://www.w3.org/2000/svg";
-          const wrap = document.getElementById("vmsGisMarkers");
-          wrap.innerHTML = "";
-
-          VALVES.forEach((v) => {
-            const g = document.createElementNS(svgNS, "g");
-            g.setAttribute("class", "ams-gis-node" + (v.id === selectedValve ? " is-selected" : ""));
-            g.setAttribute("transform", `translate(${v.x}, ${v.y})`);
-            g.setAttribute("tabindex", "0");
-            g.setAttribute("role", "button");
-            g.setAttribute("aria-label", `${v.id}, ${v.label}`);
-
-            const ring = document.createElementNS(svgNS, "circle");
-            ring.setAttribute("class", "node-ring");
-            ring.setAttribute("r", "15");
-            ring.setAttribute("fill", markerColor(v.state));
-            ring.setAttribute("opacity", v.id === selectedValve ? "0.3" : "0.14");
-
-            const dot = document.createElementNS(svgNS, "circle");
-            dot.setAttribute("r", "7");
-            dot.setAttribute("fill", markerColor(v.state));
-            dot.setAttribute("stroke", "#ffffff");
-            dot.setAttribute("stroke-width", "2");
-
-            const lbl = document.createElementNS(svgNS, "text");
-            lbl.setAttribute("y", "-16");
-            lbl.setAttribute("text-anchor", "middle");
-            lbl.setAttribute("font-size", "9.5");
-            lbl.setAttribute("font-weight", "700");
-            lbl.setAttribute("font-family", "Inter, sans-serif");
-            lbl.setAttribute("fill", "#071b33");
-            lbl.textContent = v.id;
-
-            g.appendChild(ring);
-            g.appendChild(dot);
-            g.appendChild(lbl);
-
-            const select = () => {
-              selectedValve = v.id;
-              renderMap();
-            };
-            g.addEventListener("click", select);
-            g.addEventListener("keydown", (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                select();
-              }
-            });
-
-            wrap.appendChild(g);
-          });
-
-          const sel = VALVES.find((v) => v.id === selectedValve) || VALVES[0];
-          document.getElementById("vmsGisDetail").innerHTML = `
-            <div>
-              <strong class="text-dark">${escapeHtml(sel.id)}</strong>
-              <span class="text-muted"> &mdash; ${escapeHtml(sel.loc)}</span>
-              <div class="text-muted small">Actuator: ${escapeHtml(sel.actuator)} &bull; Mode: ${escapeHtml(sel.mode)} &bull; ${sel.cycles.toLocaleString()} cycles</div>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="small text-muted">Pos: ${sel.pos}%</span>
-              <span class="ams-badge is-${escapeHtml(sel.state)}">${escapeHtml(sel.label)}</span>
-            </div>
-          `;
-        }
-
         document.addEventListener("click", (e) => {
           const compBtn = e.target.closest("[data-comp]");
           if (compBtn) {
             activeComp = parseInt(compBtn.getAttribute("data-comp"), 10);
             renderHardware();
-            return;
-          }
-
-          const filterBtn = e.target.closest("[data-vfilter]");
-          if (filterBtn) {
-            activeFilter = filterBtn.getAttribute("data-vfilter") || "all";
-            document.querySelectorAll("[data-vfilter]").forEach((b) => {
-              const act = b === filterBtn;
-              b.classList.toggle("active", act);
-              b.setAttribute("aria-selected", String(act));
-            });
-            renderValves();
-            return;
-          }
-
-          const ackBtn = e.target.closest("[data-vack]");
-          if (ackBtn) {
-            const target = ALARMS.find((a) => a.id === ackBtn.getAttribute("data-vack"));
-            if (target) {
-              target.ack = !target.ack;
-              renderAlarms();
-            }
           }
         });
 
         renderHardware();
-        renderValves();
-        renderAlarms();
-        renderMap();
+
+        // Console visual switcher & lightbox modal
+        const mainImg = document.getElementById("vmsConsoleMainImg");
+        const mainTitle = document.getElementById("vmsConsoleMainTitle");
+        const mainDesc = document.getElementById("vmsConsoleMainDesc");
+        const thumbs = document.querySelectorAll("#vmsConsoleThumbs .ams-console-thumb");
+        const modalEl = document.getElementById("vmsConsoleModal");
+        const modalImg = document.getElementById("vmsConsoleModalImg");
+        const modalLabel = document.getElementById("vmsConsoleModalLabel");
+        const modal = modalEl && window.bootstrap ? new bootstrap.Modal(modalEl) : null;
+
+        thumbs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            thumbs.forEach((t) => {
+              const act = t === btn;
+              t.classList.toggle("active", act);
+              t.setAttribute("aria-selected", String(act));
+            });
+            mainImg.src = btn.getAttribute("data-src");
+            mainImg.alt = btn.getAttribute("data-alt");
+            mainTitle.textContent = btn.getAttribute("data-title");
+            mainDesc.textContent = btn.getAttribute("data-desc");
+          });
+        });
+
+        function openModal() {
+          if (!modal) return;
+          modalImg.src = mainImg.src;
+          modalImg.alt = mainImg.alt;
+          modalLabel.textContent = mainTitle.textContent;
+          modal.show();
+        }
+
+        const zoomBtn = document.getElementById("vmsConsoleZoomBtn");
+        const expandBtn = document.getElementById("vmsConsoleExpandBtn");
+        if (zoomBtn) zoomBtn.addEventListener("click", openModal);
+        if (expandBtn) expandBtn.addEventListener("click", openModal);
       })();
     </script>
   </body>

@@ -397,16 +397,16 @@
         </div>
       </section>
 
-      <!-- 3. Interactive Dashboard Preview -->
+      <!-- 3. AMS Control Console Visual Reference -->
       <section id="dashboard-preview" class="section-pad bg-surface border-top border-bottom">
         <div class="container">
           <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
             <div>
-              <span class="section-eyebrow">Interactive Preview</span>
+              <span class="section-eyebrow">Control Console</span>
               <h2 class="section-title mb-2">Inside the AMS Workspace</h2>
               <p class="section-lead mb-0">
-                Explore how operators and maintenance engineers monitor asset health, run hours,
-                alarms, and locations from a single interface.
+                Reference visuals of the AMS overview console, GIS asset map &amp; alert panel, and
+                pump analytics &amp; maintenance work orders.
               </p>
             </div>
             <span class="ams-preview-label flex-shrink-0">
@@ -414,159 +414,117 @@
             </span>
           </div>
 
-          <div class="ams-dash-shell">
-            <!-- Window Top Bar -->
-            <div class="ams-dash-topbar">
-              <div class="ams-dash-title">
-                <span class="ams-status-dot"></span>
-                <span>AMS Control Console</span>
-                <span class="text-muted fw-normal small d-none d-sm-inline">/ Site Filter</span>
+          <div class="ams-console-stage mb-3">
+            <button
+              type="button"
+              class="ams-console-main-btn"
+              id="amsConsoleZoomBtn"
+              aria-label="View larger control console image"
+            >
+              <img
+                id="amsConsoleMainImg"
+                src="assets/images/ams-console-overview.webp"
+                alt="AMS overview console showing asset KPIs, equipment health table, and run hours versus energy bar chart"
+                class="ams-console-main-img"
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <div class="ams-console-caption">
+              <div>
+                <div class="fw-bold text-dark" id="amsConsoleMainTitle">AMS Overview Console</div>
+                <div class="small text-muted" id="amsConsoleMainDesc">
+                  Centralized view of total, operational, faulty, and maintenance-due assets alongside equipment health and run-hour / energy trends.
+                </div>
               </div>
-              <div class="d-flex flex-wrap gap-1" id="amsSiteFilters" role="tablist" aria-label="Filter dashboard preview by site type">
-                <button type="button" class="ams-dash-filter active" data-site="all" role="tab" aria-selected="true">All Sites</button>
-                <button type="button" class="ams-dash-filter" data-site="pumping" role="tab" aria-selected="false">Pumping Stations</button>
-                <button type="button" class="ams-dash-filter" data-site="treatment" role="tab" aria-selected="false">WTP / STP</button>
-                <button type="button" class="ams-dash-filter" data-site="reservoir" role="tab" aria-selected="false">Reservoirs</button>
-              </div>
+              <button
+                type="button"
+                class="btn btn-sm btn-aqua-outline flex-shrink-0"
+                id="amsConsoleExpandBtn"
+              >
+                <i class="bi bi-arrows-fullscreen me-1"></i>View Larger
+              </button>
             </div>
+          </div>
 
-            <!-- Dashboard Body -->
-            <div class="ams-dash-body">
-              <!-- KPI Row -->
-              <div class="row g-3 mb-3">
-                <div class="col-6 col-lg-3">
-                  <div class="ams-kpi-card">
-                    <div class="ams-kpi-label">Total Assets</div>
-                    <div class="ams-kpi-value" id="kpiTotal">128</div>
-                    <div class="ams-kpi-note" id="kpiTotalNote">Registered across sample network</div>
-                  </div>
+          <div class="row g-3" id="amsConsoleThumbs" role="tablist" aria-label="Select AMS console visual">
+            <div class="col-md-4">
+              <button
+                type="button"
+                class="ams-console-thumb active"
+                role="tab"
+                aria-selected="true"
+                data-src="assets/images/ams-console-overview.webp"
+                data-alt="AMS overview console showing asset KPIs, equipment health table, and run hours versus energy bar chart"
+                data-title="AMS Overview Console"
+                data-desc="Centralized view of total, operational, faulty, and maintenance-due assets alongside equipment health and run-hour / energy trends."
+              >
+                <img src="assets/images/ams-console-overview.webp" alt="AMS overview console thumbnail" loading="lazy" decoding="async" />
+                <div class="ams-console-thumb-body">
+                  <div class="fw-bold small text-dark">01. Overview Console</div>
+                  <div class="small text-muted">Asset KPIs, health status &amp; energy chart</div>
                 </div>
-                <div class="col-6 col-lg-3">
-                  <div class="ams-kpi-card is-ok">
-                    <div class="ams-kpi-label">Operational Assets</div>
-                    <div class="ams-kpi-value" id="kpiOk">116</div>
-                    <div class="ams-kpi-note">Running or healthy standby</div>
-                  </div>
-                </div>
-                <div class="col-6 col-lg-3">
-                  <div class="ams-kpi-card is-fault">
-                    <div class="ams-kpi-label">Faulty Assets</div>
-                    <div class="ams-kpi-value" id="kpiFault">4</div>
-                    <div class="ams-kpi-note">Active trip or sensor fault</div>
-                  </div>
-                </div>
-                <div class="col-6 col-lg-3">
-                  <div class="ams-kpi-card is-due">
-                    <div class="ams-kpi-label">Maintenance Due</div>
-                    <div class="ams-kpi-value" id="kpiDue">8</div>
-                    <div class="ams-kpi-note">Scheduled service window</div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Row 2: Equipment Health + Pump Hours & Energy -->
-              <div class="row g-3 mb-3">
-                <div class="col-lg-7">
-                  <div class="ams-panel">
-                    <div class="ams-panel-head">
-                      <h3 class="ams-panel-title"><i class="bi bi-heart-pulse text-primary me-2"></i>Live Equipment Health Status</h3>
-                      <span class="small text-muted" id="healthCountLabel">Showing 5 sample assets</span>
-                    </div>
-                    <div class="table-responsive">
-                      <table class="ams-health-table">
-                        <thead>
-                          <tr>
-                            <th>Asset</th>
-                            <th>Site</th>
-                            <th>Status</th>
-                            <th>Run Hrs</th>
-                            <th>Health</th>
-                          </tr>
-                        </thead>
-                        <tbody id="amsHealthBody"></tbody>
-                      </table>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-lg-5">
-                  <div class="ams-panel d-flex flex-column">
-                    <div class="ams-panel-head">
-                      <h3 class="ams-panel-title"><i class="bi bi-bar-chart text-primary me-2"></i>Pump Hours &amp; Energy Trend</h3>
-                      <div class="d-flex align-items-center gap-3 small">
-                        <span class="d-inline-flex align-items-center gap-1 text-muted">
-                          <span style="width:10px;height:10px;background:#0a58ca;border-radius:2px;display:inline-block;"></span>Hrs
-                        </span>
-                        <span class="d-inline-flex align-items-center gap-1 text-muted">
-                          <span style="width:10px;height:10px;background:#38bdf8;border-radius:2px;display:inline-block;"></span>kWh
-                        </span>
-                      </div>
-                    </div>
-                    <div class="ams-bar-chart flex-grow-1" id="amsBarChart" aria-label="Illustrative bar chart comparing pump operating hours and energy consumption"></div>
-                    <div class="d-flex justify-content-between pt-2 mt-2 border-top small text-muted">
-                      <span id="chartHoursSummary">Avg. Daily Run: 16.4 hrs</span>
-                      <span id="chartEnergySummary">Relative Load Index</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Row 3: Alarms & Maintenance + GIS Map -->
-              <div class="row g-3">
-                <div class="col-lg-5">
-                  <div class="ams-panel">
-                    <div class="ams-panel-head">
-                      <h3 class="ams-panel-title"><i class="bi bi-bell text-primary me-2"></i>Active Alarms &amp; Notifications</h3>
-                      <div class="btn-group btn-group-sm" role="group" aria-label="Filter alarms">
-                        <button type="button" class="btn btn-outline-secondary active" data-alarm-filter="all">All</button>
-                        <button type="button" class="btn btn-outline-secondary" data-alarm-filter="critical">Fault</button>
-                        <button type="button" class="btn btn-outline-secondary" data-alarm-filter="warning">Due</button>
-                      </div>
-                    </div>
-                    <div id="amsAlarmFeed"></div>
-                  </div>
-                </div>
-
-                <div class="col-lg-7">
-                  <div class="ams-panel">
-                    <div class="ams-panel-head">
-                      <h3 class="ams-panel-title"><i class="bi bi-geo-alt text-primary me-2"></i>GIS Asset Location Map</h3>
-                      <span class="small text-muted">Select a marker to inspect asset details</span>
-                    </div>
-                    <div class="ams-gis-wrap">
-                      <svg class="ams-gis-svg" viewBox="0 0 600 240" role="img" aria-label="Illustrative schematic GIS map showing sample water asset locations">
-                        <!-- Subtle map grid -->
-                        <defs>
-                          <pattern id="gisGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d4e0ec" stroke-width="1" />
-                          </pattern>
-                        </defs>
-                        <rect width="600" height="240" fill="url(#gisGrid)" />
-                        <!-- Stylized water zones & roads -->
-                        <path d="M0 185 Q140 160 250 180 T520 140 L600 132 L600 240 L0 240 Z" fill="#d7e7f5" opacity="0.65" />
-                        <path d="M80 48 L220 96 L360 72 L495 118" fill="none" stroke="#0a58ca" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.65" />
-                        <path d="M220 96 L275 162 L440 170" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.7" />
-                        <path d="M135 160 L275 162" fill="none" stroke="#0ea5e9" stroke-width="2" opacity="0.6" />
-                        <!-- Schematic labels -->
-                        <text x="16" y="24" font-size="10" fill="#64748b" font-family="Inter, sans-serif" font-weight="600">ZONE A — SCHEMATIC NETWORK</text>
-                        <g id="amsGisMarkers"></g>
-                      </svg>
-                      <div class="ams-gis-detail d-flex flex-wrap align-items-center justify-content-between gap-2" id="amsGisDetail">
-                        <span>Select any marker on the map to view sample status and maintenance info.</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              </button>
             </div>
+            <div class="col-md-4">
+              <button
+                type="button"
+                class="ams-console-thumb"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/images/ams-console-gis.webp"
+                data-alt="AMS GIS pipeline asset map with colored status markers, maintenance alerts, and weekly timeline"
+                data-title="GIS Asset Map &amp; Alerts"
+                data-desc="Regional pipeline and reservoir map with normal, warning, and critical markers paired with active alerts and maintenance timeline."
+              >
+                <img src="assets/images/ams-console-gis.webp" alt="AMS GIS map and alerts thumbnail" loading="lazy" decoding="async" />
+                <div class="ams-console-thumb-body">
+                  <div class="fw-bold small text-dark">02. GIS Map &amp; Alerts</div>
+                  <div class="small text-muted">Network locations, alarms &amp; schedule</div>
+                </div>
+              </button>
+            </div>
+            <div class="col-md-4">
+              <button
+                type="button"
+                class="ams-console-thumb"
+                role="tab"
+                aria-selected="false"
+                data-src="assets/images/ams-console-analytics.webp"
+                data-alt="AMS pump analytics and reports screen showing flow trend chart, pump utilization bar chart, and maintenance work orders"
+                data-title="Pump Analytics &amp; Work Orders"
+                data-desc="Flow trend line chart, daily pump utilization comparison, and status-tracked maintenance work orders for plant and field teams."
+              >
+                <img src="assets/images/ams-console-analytics.webp" alt="AMS pump analytics and work orders thumbnail" loading="lazy" decoding="async" />
+                <div class="ams-console-thumb-body">
+                  <div class="fw-bold small text-dark">03. Analytics &amp; Work Orders</div>
+                  <div class="small text-muted">Flow trends, utilization &amp; task status</div>
+                </div>
+              </button>
+            </div>
+          </div>
 
-            <div class="ams-dash-disclaimer d-flex flex-wrap justify-content-between gap-2">
-              <span><i class="bi bi-shield-check me-1 text-primary"></i>Illustrative Product Preview — All figures, alarms, and map markers shown above are sample data for demonstration purposes only.</span>
-              <span>Arist Water Technology — AMS</span>
+          <p class="small text-muted mt-3 mb-0">
+            <i class="bi bi-shield-check me-1 text-primary"></i>Illustrative product preview images for reference. Final dashboard screens are tailored to each project's asset hierarchy and SCADA tags.
+          </p>
+        </div>
+      </section>
+
+      <!-- Console Lightbox Modal -->
+      <div class="modal fade" id="amsConsoleModal" tabindex="-1" aria-labelledby="amsConsoleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+          <div class="modal-content rounded-1 border">
+            <div class="modal-header py-2 px-3">
+              <h3 class="modal-title h6 fw-bold mb-0" id="amsConsoleModalLabel">AMS Overview Console</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0 bg-light">
+              <img id="amsConsoleModalImg" src="assets/images/ams-console-overview.webp" alt="" class="w-100 d-block" />
             </div>
           </div>
         </div>
-      </section>
+      </div>
+
 
       <!-- 4. Core Product Features -->
       <section id="features" class="section-pad">
@@ -1137,305 +1095,41 @@
     <script src="assets/js/layout.js"></script>
     <script>
       (function () {
-        // Illustrative sample data strictly for the product preview UI.
-        const PREVIEW_DATA = {
-          all: {
-            kpis: { total: 128, ok: 116, fault: 4, due: 8, note: "Registered across sample network" },
-            avgHours: "16.4 hrs",
-            chart: [
-              { label: "Mon", hrs: 76, energy: 68 },
-              { label: "Tue", hrs: 82, energy: 74 },
-              { label: "Wed", hrs: 79, energy: 71 },
-              { label: "Thu", hrs: 86, energy: 78 },
-              { label: "Fri", hrs: 81, energy: 73 },
-              { label: "Sat", hrs: 72, energy: 62 }
-            ]
-          },
-          pumping: {
-            kpis: { total: 54, ok: 48, fault: 2, due: 4, note: "Sample pumping station assets" },
-            avgHours: "18.2 hrs",
-            chart: [
-              { label: "Mon", hrs: 84, energy: 79 },
-              { label: "Tue", hrs: 88, energy: 83 },
-              { label: "Wed", hrs: 85, energy: 80 },
-              { label: "Thu", hrs: 92, energy: 87 },
-              { label: "Fri", hrs: 86, energy: 81 },
-              { label: "Sat", hrs: 78, energy: 70 }
-            ]
-          },
-          treatment: {
-            kpis: { total: 46, ok: 42, fault: 2, due: 2, note: "Sample WTP & STP plant assets" },
-            avgHours: "17.0 hrs",
-            chart: [
-              { label: "Mon", hrs: 74, energy: 65 },
-              { label: "Tue", hrs: 77, energy: 69 },
-              { label: "Wed", hrs: 75, energy: 66 },
-              { label: "Thu", hrs: 80, energy: 72 },
-              { label: "Fri", hrs: 76, energy: 67 },
-              { label: "Sat", hrs: 70, energy: 59 }
-            ]
-          },
-          reservoir: {
-            kpis: { total: 28, ok: 26, fault: 0, due: 2, note: "Sample reservoirs, ESR & OHT sites" },
-            avgHours: "12.8 hrs",
-            chart: [
-              { label: "Mon", hrs: 56, energy: 44 },
-              { label: "Tue", hrs: 61, energy: 49 },
-              { label: "Wed", hrs: 58, energy: 46 },
-              { label: "Thu", hrs: 64, energy: 52 },
-              { label: "Fri", hrs: 60, energy: 47 },
-              { label: "Sat", hrs: 52, energy: 40 }
-            ]
-          }
-        };
+        const mainImg = document.getElementById("amsConsoleMainImg");
+        const mainTitle = document.getElementById("amsConsoleMainTitle");
+        const mainDesc = document.getElementById("amsConsoleMainDesc");
+        const thumbs = document.querySelectorAll("#amsConsoleThumbs .ams-console-thumb");
+        const modalEl = document.getElementById("amsConsoleModal");
+        const modalImg = document.getElementById("amsConsoleModalImg");
+        const modalLabel = document.getElementById("amsConsoleModalLabel");
+        const modal = modalEl && window.bootstrap ? new bootstrap.Modal(modalEl) : null;
 
-        const ASSETS = [
-          { id: "ps-p1", name: "Clear Water Pump #1", site: "Main Pumping Stn", group: "pumping", status: "ok", statusLabel: "Operational", hrs: "1,420", health: 92, x: 220, y: 96, note: "Running normal — routine check next month" },
-          { id: "ps-p3", name: "Booster Pump #3", site: "East Booster Stn", group: "pumping", status: "fault", statusLabel: "Fault", hrs: "2,185", health: 42, x: 495, y: 118, note: "Overload trip logged — inspection assigned" },
-          { id: "tp-b2", name: "Aeration Blower #2", site: "STP Unit A", group: "treatment", status: "due", statusLabel: "Maint. Due", hrs: "3,040", health: 71, x: 275, y: 162, note: "Filter & belt service due this week" },
-          { id: "tp-f1", name: "Filter Feed Pump #1", site: "Central WTP", group: "treatment", status: "ok", statusLabel: "Operational", hrs: "1,680", health: 89, x: 80, y: 48, note: "Operating within scheduled run window" },
-          { id: "rs-oht", name: "OHT Level & Valve RTU", site: "Sector C Reservoir", group: "reservoir", status: "due", statusLabel: "Maint. Due", hrs: "980", health: 76, x: 360, y: 72, note: "Sensor calibration check scheduled" },
-          { id: "rs-mbr", name: "MBR Outlet Meter", site: "North Reservoir", group: "reservoir", status: "ok", statusLabel: "Operational", hrs: "1,110", health: 94, x: 440, y: 170, note: "Telemetry link active and healthy" }
-        ];
-
-        const ALARMS = [
-          { id: "a1", severity: "critical", label: "Fault", asset: "Booster Pump #3", site: "East Booster Stn", group: "pumping", text: "Motor overload trip detected via MCC feedback.", time: "Sample • 12m ago", ack: false },
-          { id: "a2", severity: "warning", label: "Maint. Due", asset: "Aeration Blower #2", site: "STP Unit A", group: "treatment", text: "Preventive service threshold reached (run hours).", time: "Sample • 2h ago", ack: false },
-          { id: "a3", severity: "warning", label: "Maint. Due", asset: "OHT Level & Valve RTU", site: "Sector C Reservoir", group: "reservoir", text: "Scheduled ultrasonic sensor calibration due.", time: "Sample • Today", ack: false },
-          { id: "a4", severity: "critical", label: "Fault", asset: "Raw Intake Analyzer", site: "Central WTP", group: "treatment", text: "Sensor signal lost — check field RTU cable.", time: "Sample • 1d ago", ack: false }
-        ];
-
-        let activeSite = "all";
-        let activeAlarmFilter = "all";
-        let selectedMapId = ASSETS[0].id;
-
-        const siteButtons = document.querySelectorAll("#amsSiteFilters .ams-dash-filter");
-        const alarmButtons = document.querySelectorAll("[data-alarm-filter]");
-
-        function escapeHtml(str) {
-          return String(str)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-        }
-
-        function statusColor(status) {
-          if (status === "fault") return "#dc2626";
-          if (status === "due") return "#d97706";
-          return "#0d9488";
-        }
-
-        function renderKPIs() {
-          const data = PREVIEW_DATA[activeSite] || PREVIEW_DATA.all;
-          document.getElementById("kpiTotal").textContent = data.kpis.total;
-          document.getElementById("kpiOk").textContent = data.kpis.ok;
-          document.getElementById("kpiFault").textContent = data.kpis.fault;
-          document.getElementById("kpiDue").textContent = data.kpis.due;
-          document.getElementById("kpiTotalNote").textContent = data.kpis.note;
-          document.getElementById("chartHoursSummary").textContent = "Sample Avg. Run: " + data.avgHours;
-        }
-
-        function renderChart() {
-          const data = PREVIEW_DATA[activeSite] || PREVIEW_DATA.all;
-          document.getElementById("amsBarChart").innerHTML = data.chart
-            .map(
-              (pt) => `
-                <div class="ams-bar-col">
-                  <div class="ams-bar-pair">
-                    <div class="ams-bar is-hours" style="height:${pt.hrs}%" title="${escapeHtml(pt.label)} operating hours index"></div>
-                    <div class="ams-bar is-energy" style="height:${pt.energy}%" title="${escapeHtml(pt.label)} energy index"></div>
-                  </div>
-                  <span class="ams-bar-lbl">${escapeHtml(pt.label)}</span>
-                </div>
-              `
-            )
-            .join("");
-        }
-
-        function renderHealthTable() {
-          const list =
-            activeSite === "all" ? ASSETS : ASSETS.filter((a) => a.group === activeSite);
-          document.getElementById("healthCountLabel").textContent =
-            "Showing " + list.length + " sample asset" + (list.length === 1 ? "" : "s");
-          document.getElementById("amsHealthBody").innerHTML = list
-            .map(
-              (a) => `
-                <tr>
-                  <td class="fw-semibold text-dark">${escapeHtml(a.name)}</td>
-                  <td class="text-muted">${escapeHtml(a.site)}</td>
-                  <td><span class="ams-badge is-${escapeHtml(a.status)}">${escapeHtml(a.statusLabel)}</span></td>
-                  <td class="text-muted" style="font-variant-numeric: tabular-nums;">${escapeHtml(a.hrs)}</td>
-                  <td style="min-width:96px;">
-                    <div class="d-flex align-items-center gap-2">
-                      <div class="ams-health-bar">
-                        <div class="ams-health-bar-fill is-${escapeHtml(a.status)}" style="width:${a.health}%"></div>
-                      </div>
-                      <span class="small text-muted">${a.health}%</span>
-                    </div>
-                  </td>
-                </tr>
-              `
-            )
-            .join("");
-        }
-
-        function renderAlarms() {
-          let list =
-            activeSite === "all" ? ALARMS : ALARMS.filter((a) => a.group === activeSite);
-          if (activeAlarmFilter !== "all") {
-            list = list.filter((a) => a.severity === activeAlarmFilter);
-          }
-
-          const container = document.getElementById("amsAlarmFeed");
-          if (!list.length) {
-            container.innerHTML = `<p class="small text-muted mb-0 py-3 text-center">No sample alarms match this filter.</p>`;
-            return;
-          }
-
-          container.innerHTML = list
-            .map(
-              (al) => `
-                <div class="ams-alarm-item is-${escapeHtml(al.severity)} ${al.ack ? "is-ack" : ""}">
-                  <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                    <div>
-                      <span class="fw-bold small text-dark">${escapeHtml(al.asset)}</span>
-                      <span class="small text-muted"> &bull; ${escapeHtml(al.site)}</span>
-                    </div>
-                    <span class="ams-badge is-${al.severity === "critical" ? "fault" : "due"}">${escapeHtml(al.label)}</span>
-                  </div>
-                  <p class="small text-muted mb-2">${escapeHtml(al.text)}</p>
-                  <div class="d-flex justify-content-between align-items-center">
-                    <span class="small text-muted" style="font-size:0.74rem;">${escapeHtml(al.time)}</span>
-                    <button type="button" class="btn btn-sm ${al.ack ? "btn-outline-secondary" : "btn-outline-primary"} py-0 px-2" style="font-size:0.74rem;" data-ack-id="${escapeHtml(al.id)}">
-                      ${al.ack ? "Acknowledged" : "Acknowledge"}
-                    </button>
-                  </div>
-                </div>
-              `
-            )
-            .join("");
-        }
-
-        function renderGisMap() {
-          const list =
-            activeSite === "all" ? ASSETS : ASSETS.filter((a) => a.group === activeSite);
-          if (!list.some((a) => a.id === selectedMapId) && list.length) {
-            selectedMapId = list[0].id;
-          }
-
-          const svgNS = "http://www.w3.org/2000/svg";
-          const markersWrap = document.getElementById("amsGisMarkers");
-          markersWrap.innerHTML = "";
-
-          list.forEach((a) => {
-            const g = document.createElementNS(svgNS, "g");
-            g.setAttribute("class", "ams-gis-node" + (a.id === selectedMapId ? " is-selected" : ""));
-            g.setAttribute("transform", `translate(${a.x}, ${a.y})`);
-            g.setAttribute("tabindex", "0");
-            g.setAttribute("role", "button");
-            g.setAttribute("aria-label", `${a.name}, ${a.statusLabel}`);
-
-            const ring = document.createElementNS(svgNS, "circle");
-            ring.setAttribute("class", "node-ring");
-            ring.setAttribute("r", "15");
-            ring.setAttribute("fill", statusColor(a.status));
-            ring.setAttribute("opacity", a.id === selectedMapId ? "0.3" : "0.14");
-
-            const dot = document.createElementNS(svgNS, "circle");
-            dot.setAttribute("r", "7");
-            dot.setAttribute("fill", statusColor(a.status));
-            dot.setAttribute("stroke", "#ffffff");
-            dot.setAttribute("stroke-width", "2");
-
-            const lbl = document.createElementNS(svgNS, "text");
-            lbl.setAttribute("y", "-16");
-            lbl.setAttribute("text-anchor", "middle");
-            lbl.setAttribute("font-size", "9.5");
-            lbl.setAttribute("font-weight", "700");
-            lbl.setAttribute("font-family", "Inter, sans-serif");
-            lbl.setAttribute("fill", "#071b33");
-            lbl.textContent = a.site;
-
-            g.appendChild(ring);
-            g.appendChild(dot);
-            g.appendChild(lbl);
-
-            const selectNode = () => {
-              selectedMapId = a.id;
-              renderGisMap();
-            };
-            g.addEventListener("click", selectNode);
-            g.addEventListener("keydown", (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                selectNode();
-              }
-            });
-
-            markersWrap.appendChild(g);
-          });
-
-          const selected = list.find((a) => a.id === selectedMapId);
-          const detail = document.getElementById("amsGisDetail");
-          if (!selected) {
-            detail.innerHTML = `<span class="text-muted">No assets in selected filter.</span>`;
-            return;
-          }
-
-          detail.innerHTML = `
-            <div>
-              <strong class="text-dark">${escapeHtml(selected.name)}</strong>
-              <span class="text-muted"> &mdash; ${escapeHtml(selected.site)}</span>
-              <div class="text-muted small">${escapeHtml(selected.note)}</div>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="small text-muted">${escapeHtml(selected.hrs)} hrs</span>
-              <span class="ams-badge is-${escapeHtml(selected.status)}">${escapeHtml(selected.statusLabel)}</span>
-            </div>
-          `;
-        }
-
-        function renderAll() {
-          renderKPIs();
-          renderChart();
-          renderHealthTable();
-          renderAlarms();
-          renderGisMap();
-        }
-
-        siteButtons.forEach((btn) => {
+        thumbs.forEach((btn) => {
           btn.addEventListener("click", () => {
-            activeSite = btn.getAttribute("data-site") || "all";
-            siteButtons.forEach((b) => {
-              const isAct = b === btn;
-              b.classList.toggle("active", isAct);
-              b.setAttribute("aria-selected", String(isAct));
+            thumbs.forEach((t) => {
+              const act = t === btn;
+              t.classList.toggle("active", act);
+              t.setAttribute("aria-selected", String(act));
             });
-            renderAll();
+            mainImg.src = btn.getAttribute("data-src");
+            mainImg.alt = btn.getAttribute("data-alt");
+            mainTitle.textContent = btn.getAttribute("data-title");
+            mainDesc.textContent = btn.getAttribute("data-desc");
           });
         });
 
-        alarmButtons.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeAlarmFilter = btn.getAttribute("data-alarm-filter") || "all";
-            alarmButtons.forEach((b) => b.classList.toggle("active", b === btn));
-            renderAlarms();
-          });
-        });
+        function openModal() {
+          if (!modal) return;
+          modalImg.src = mainImg.src;
+          modalImg.alt = mainImg.alt;
+          modalLabel.textContent = mainTitle.textContent;
+          modal.show();
+        }
 
-        document.addEventListener("click", (event) => {
-          const ackBtn = event.target.closest("[data-ack-id]");
-          if (!ackBtn) return;
-          const id = ackBtn.getAttribute("data-ack-id");
-          const target = ALARMS.find((a) => a.id === id);
-          if (target) {
-            target.ack = !target.ack;
-            renderAlarms();
-          }
-        });
-
-        renderAll();
+        const zoomBtn = document.getElementById("amsConsoleZoomBtn");
+        const expandBtn = document.getElementById("amsConsoleExpandBtn");
+        if (zoomBtn) zoomBtn.addEventListener("click", openModal);
+        if (expandBtn) expandBtn.addEventListener("click", openModal);
       })();
     </script>
   </body>
